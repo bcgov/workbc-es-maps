@@ -387,6 +387,9 @@
         minZoom: 5,
       }).setView([50.65, -129.25], 5);
 
+      new ResizeObserver(() => {
+        map.invalidateSize({ animate: false });
+      }).observe(document.getElementById("map"));
       function toggleFilter() {
         const panel = document.getElementById("filters");
         const mapEl = document.getElementById("map");
