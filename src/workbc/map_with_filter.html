@@ -150,9 +150,35 @@
         width: 20%;
         box-sizing: border-box;
         padding: 12px;
-        overflow-y: auto;
         background: #f5f5f5;
-        font-family: 'Montserrat', sans-serif;
+        font-family: "Montserrat", sans-serif;
+        flex-shrink: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        transition: width 0.3s ease;
+      }
+      #filters.collapsed {
+        width: 0;
+        padding: 0;
+        border: 0;
+      }
+      .filter-toggle-btn {
+        width: 28px !important;
+        height: 28px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        border-top: 1px solid #ccc;
+      }
+      .filter-toggle-btn i {
+        line-height: inherit;
+      }
+      .filter-collapse:hover {
+        background: #ccc !important;
+        border-radius: 4px;
+      }
+      .filter-collapse {
+        cursor: pointer;
+        padding: 5px;
       }
       .filter-header {
         display: flex;
@@ -172,6 +198,12 @@
         align-items: center;
         margin-bottom: 20px;
       }
+      filter,
+      .filter label,
+      .filter input,
+      .filter select {
+        cursor: pointer;
+      }
       .reset-filters-container {
         display: flex;
         align-items: center;
@@ -181,11 +213,19 @@
         gap: 10px;
         background-color: lightgray;
         height: 50px;
+        cursor: pointer;
+        border-radius: 5px;
       }
-
+      .reset-filters-container:hover {
+        background-color: #ccc;
+      }
       #map {
         width: 80%;
         height: 100%;
+        transition: width 0.3s ease;
+      }
+      #map.expanded {
+        width: 100%;
       }
 
       /* body {
@@ -206,7 +246,11 @@
     <div class="filters" id="filters">
       <div class="filter-header">
         <div>Map Filters</div>
-        <div class="filter-collapse">
+        <div
+          class="filter-collapse"
+          onclick="toggleFilter()"
+          aria-label="Collapse filter panel"
+        >
           <i class="fas fa-angle-double-left"></i>
         </div>
       </div>
@@ -236,7 +280,7 @@
           />
           <img
             class="filter-icon"
-            src="../pins/CentreEmploiIcon.png"
+            src="../pins/centreEmploiIcon.png"
             alt="services icon"
             width="25"
             height="30"
@@ -273,9 +317,7 @@
             width="25"
             height="30"
           />
-          <label for="apprentice-services"
-            >Apprentice Services</label
-          >
+          <label for="apprentice-services">Apprentice Services</label>
         </div>
         <div class="filter">
           <input
@@ -344,6 +386,38 @@
       var map = L.map("map", {
         minZoom: 5,
       }).setView([50.65, -129.25], 5);
+
+      function toggleFilter() {
+        const panel = document.getElementById("filters");
+        const mapEl = document.getElementById("map");
+        const btn = document.querySelector(".filter-toggle-btn");
+
+        const collapsed = panel.classList.toggle("collapsed");
+        mapEl.classList.toggle("expanded", collapsed);
+
+        btn.classList.toggle("is-active", !collapsed);
+        btn.setAttribute("aria-expanded", String(!collapsed));
+
+        btn.querySelector("i").className = collapsed
+          ? "fas fa-angle-double-right"
+          : "fas fa-angle-double-left";
+      }
+
+      // third button in the zoom (+ / -) stack
+      const filterBtn = L.DomUtil.create(
+        "a",
+        "filter-toggle-btn is-active",
+        map.zoomControl.getContainer(),
+      );
+      filterBtn.href = "#";
+      filterBtn.title = "Show / hide filter";
+      filterBtn.setAttribute("role", "button");
+      filterBtn.setAttribute("aria-expanded", "true");
+      filterBtn.innerHTML = '<i class="fas fa-angle-double-left"></i>';
+      L.DomEvent.on(filterBtn, "click", (e) => {
+        L.DomEvent.preventDefault(e);
+        toggleFilter();
+      });
 
       const basemapEnum = "bbe05270d3a642f5b62203d6c454f457";
 
@@ -569,7 +643,7 @@
         });
       //Finish KML layer
 
-    //   reset filter start
+      //   reset filter start
       const checkboxes = document.querySelectorAll(
         ".filter input[type='checkbox']",
       );
