@@ -43,6 +43,19 @@
 				<text>$[description]</text>
 			</BalloonStyle>
 		</Style>
+			<Style id="CentreEmploiCB">
+			<IconStyle>
+				<Icon>
+					<href>pins/centreEmploiIcon.png</href>
+				</Icon>
+			</IconStyle>
+			<LabelStyle>
+				<scale>0</scale>
+			</LabelStyle>
+			<BalloonStyle>
+				<text>$[description]</text>
+			</BalloonStyle>
+		</Style>
 		<Placemark id="p1">
 			<name>WorkBC Centre - Courtenay</name>
 			<address>103 - 555 4th Street, Courtenay, BC  V9N 1H3</address>
@@ -1121,6 +1134,306 @@
 			</ExtendedData>
 			<Point>
 				<coordinates>-122.7613399,53.9105975</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="p20">
+			<name>Centre Emploi CB - Kelowna</name>
+			<address>702 Bernard Avenue, Kelowna, V1Y 6P5</address>
+			<Snippet maxLines="0"/>
+			<description>&lt;![CDATA[&lt;p&gt;&lt;h3&gt;&lt;a href=&quot;https://www.workbc.ca/workbc-centres/centre-emploi-cb-kelowna/&quot; target=&quot;_blank&quot;&gt;Centre Emploi CB - Kelowna&lt;/a&gt;&lt;/h3&gt;&lt;/p&gt;&lt;em&gt;STORE FRONT: 1&lt;/em&gt;&lt;br/&gt;&lt;em&gt;CATCHMENT AREA: 33&lt;/em&gt;</description>
+			<styleUrl>#CentreEmploiCB</styleUrl>
+			<ExtendedData>
+				<Data name="Contractor">
+					<value>Centre Emploi CB - Kelowna</value>
+				</Data>
+				<Data name="CatchmentArea">
+					<value>Central Okanagan</value>
+				</Data>
+				<Data name="catchmentId">
+					<value>33</value>
+				</Data>
+				<Data name="catchmentName">
+					<value>Central Okanagan</value>
+				</Data>
+				<Data name="storefrontId">
+					<value>1</value>
+				</Data>
+				<Data name="storefrontName">
+					<value>Centre Emploi CB - Kelowna</value>
+				</Data>
+				<Data name="address">
+					<value>702 Bernard Avenue, Kelowna, V1Y 6P5</value>
+				</Data>
+				<Data name="phone">
+					<value>1-866-329-9099</value>
+				</Data>
+				<Data name="fax">
+					<value>TBD</value>
+				</Data>
+				<Data name="email">
+					<value>mailto:info@leccfo.org</value>
+				</Data>
+				<Data name="website">
+					<value>https://www.workbc.ca/workbc-centres/centre-emploi-cb-kelowna</value>
+				</Data>
+				<Data name="hasFrench">
+					<value>Y</value>
+				</Data>
+				<Data name="hours1">
+					<value>Mardi, mercredi et vendredi, de 11h à 17h.</value>
+				</Data>
+				<Data name="hours2">
+					<value>Jeudi, de 11h à 18h.</value>
+				</Data>
+				<Data name="hours3">
+					<value>Samedi, de 10h à 15h.</value>
+				</Data>
+				<Data name="hours4">
+					<value/>
+				</Data>
+			</ExtendedData>
+			<Point>
+				<coordinates>-119.48825245767,49.886631537838</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="p21">
+			<name>Centre Emploi CB - New Westminster</name>
+			<address>The Point, 605 Carnarvon St, New Westminster, V3M 1E3</address>
+			<Snippet maxLines="0"/>
+ 			<description>&lt;![CDATA[&lt;p&gt;&lt;h3&gt;&lt;a href=&quot;https://www.workbc.ca/workbc-centres/centre-emploi-cb-new-westminster/&quot; target=&quot;_blank&quot;&gt;Centre Emploi CB - New Westminster&lt;/a&gt;&lt;/h3&gt;&lt;/p&gt;&lt;em&gt;STORE FRONT: 1&lt;/em&gt;&lt;br/&gt;&lt;em&gt;CATCHMENT AREA: 25&lt;/em&gt;</description>
+			<styleUrl>#CentreEmploiCB</styleUrl>
+			<ExtendedData>
+				<Data name="Contractor">
+					<value>Centre Emploi CB - New Westminster</value>
+				</Data>
+				<Data name="CatchmentArea">
+					<value>New Westminster</value>
+				</Data>
+				<Data name="catchmentId">
+					<value>25</value>
+				</Data>
+				<Data name="catchmentName">
+					<value>New Westminster</value>
+				</Data>
+				<Data name="storefrontId">
+					<value>1</value>
+				</Data>
+				<Data name="storefrontName">
+					<value>Centre Emploi CB - Kelowna</value>
+				</Data>
+				<Data name="address">
+					<value>The Point, 605 Carnarvon St, New Westminster, V3M 1E3</value>
+				</Data>
+				<Data name="phone">
+					<value>604-239-2426</value>
+				</Data>
+				<Data name="fax">
+					<value>TBD</value>
+				</Data>
+				<Data name="email">
+					<value>TBD</value>
+				</Data>
+				<Data name="website">
+					<value>https://www.workbc.ca/workbc-centres/centre-emploi-cb-new-westminster</value>
+				</Data>
+				<Data name="hasFrench">
+					<value>Y</value>
+				</Data>
+				<Data name="hours1">
+					<value>Du lundi au vendredi, de 9 h 30 à 16 h 30.</value>
+				</Data>
+				<Data name="hours2">
+					<value/>
+				</Data>
+				<Data name="hours3">
+					<value/>
+				</Data>
+				<Data name="hours4">
+					<value/>
+				</Data>
+			</ExtendedData>
+			<Point>
+				<coordinates>-122.9093993,49.204112378907</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="p22">
+			<name>Centre Emploi CB - Surrey</name>
+			<address>204-Guildford Centre - 10183 152A St, Surrey, V3R 4H6</address>
+			<Snippet maxLines="0"/>
+ 			<description>&lt;![CDATA[&lt;p&gt;&lt;h3&gt;&lt;a href=&quot;https://www.workbc.ca/workbc-centres/centre-emploi-cb-surrey/&quot; target=&quot;_blank&quot;&gt;Centre Emploi CB - Surrey&lt;/a&gt;&lt;/h3&gt;&lt;/p&gt;&lt;em&gt;STORE FRONT: 1&lt;/em&gt;&lt;br/&gt;&lt;em&gt;CATCHMENT AREA: 19&lt;/em&gt;</description>
+			<styleUrl>#CentreEmploiCB</styleUrl>
+			<ExtendedData>
+				<Data name="Contractor">
+					<value>Centre Emploi CB - Surrey</value>
+				</Data>
+				<Data name="CatchmentArea">
+					<value>North Surrey</value>
+				</Data>
+				<Data name="catchmentId">
+					<value>19</value>
+				</Data>
+				<Data name="catchmentName">
+					<value>North Surrey</value>
+				</Data>
+				<Data name="storefrontId">
+					<value>1</value>
+				</Data>
+				<Data name="storefrontName">
+					<value>Centre Emploi CB - Surrey</value>
+				</Data>
+				<Data name="address">
+					<value>204-Guildford Centre - 10183 152A St, Surrey, V3R 4H6</value>
+				</Data>
+				<Data name="phone">
+					<value>604-239-2426</value>
+				</Data>
+				<Data name="fax">
+					<value>TBD</value>
+				</Data>
+				<Data name="email">
+					<value>mailto:supercentresurrey@emploicb.ca</value>
+				</Data>
+				<Data name="website">
+					<value>https://www.workbc.ca/workbc-centres/centre-emploi-cb-surrey</value>
+				</Data>
+				<Data name="hasFrench">
+					<value>Y</value>
+				</Data>
+				<Data name="hours1">
+					<value>Du lundi au vendredi, de 9 h 30 à 16 h 30.</value>
+				</Data>
+				<Data name="hours2">
+					<value/>
+				</Data>
+				<Data name="hours3">
+					<value/>
+				</Data>
+				<Data name="hours4">
+					<value/>
+				</Data>
+			</ExtendedData>
+			<Point>
+				<coordinates>-122.79982527116,49.187590197642</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="p23">
+			<name>Centre Emploi CB - Victoria</name>
+			<address>2-1218, rue Langley, Victoria, BC V8W 1W2</address>
+			<Snippet maxLines="0"/>
+ 			<description>&lt;![CDATA[&lt;p&gt;&lt;h3&gt;&lt;a href=&quot;https://www.workbc.ca/workbc-centres/centre-emploi-bc-victoria/&quot; target=&quot;_blank&quot;&gt;Centre Emploi CB - Victoria&lt;/a&gt;&lt;/h3&gt;&lt;/p&gt;&lt;em&gt;STORE FRONT: 2&lt;/em&gt;&lt;br/&gt;&lt;em&gt;CATCHMENT AREA: 11&lt;/em&gt;</description>
+			<styleUrl>#CentreEmploiCB</styleUrl>
+			<ExtendedData>
+				<Data name="Contractor">
+					<value>Centre Emploi CB - Victoria</value>
+				</Data>
+				<Data name="CatchmentArea">
+					<value>Victoria</value>
+				</Data>
+				<Data name="catchmentId">
+					<value>11</value>
+				</Data>
+				<Data name="catchmentName">
+					<value>Victoria</value>
+				</Data>
+				<Data name="storefrontId">
+					<value>2</value>
+				</Data>
+				<Data name="storefrontName">
+					<value>Centre Emploi CB - Victoria</value>
+				</Data>
+				<Data name="address">
+					<value>2-1218, rue Langley, Victoria, BC V8W 1W2</value>
+				</Data>
+				<Data name="phone">
+					<value>1-866-329-9099</value>
+				</Data>
+				<Data name="fax">
+					<value>TBD</value>
+				</Data>
+				<Data name="email">
+					<value>mailto:caroline@sfvictoria.ca</value>
+				</Data>
+				<Data name="website">
+					<value>https://www.workbc.ca/workbc-centres/centre-emploi-cb-victoria</value>
+				</Data>
+				<Data name="hasFrench">
+					<value>Y</value>
+				</Data>
+				<Data name="hours1">
+					<value>Du lundi au vendredi, de 9 h 30 à 16 h 30.</value>
+				</Data>
+				<Data name="hours2">
+					<value/>
+				</Data>
+				<Data name="hours3">
+					<value/>
+				</Data>
+				<Data name="hours4">
+					<value/>
+				</Data>
+			</ExtendedData>
+			<Point>
+				<coordinates>-123.36820367301469,48.42653792788926</coordinates>
+			</Point>
+		</Placemark>
+		<Placemark id="p24">
+			<name>Centre Emploi CB - Vancouver</name>
+			<address>212-312 Main St, Vancouver, BC V6A 2T2</address>
+			<Snippet maxLines="0"/>
+ 			<description>&lt;![CDATA[&lt;p&gt;&lt;h3&gt;&lt;a href=&quot;https://www.workbc.ca/workbc-centres/centre-emploi-cb-vancouver/&quot; target=&quot;_blank&quot;&gt;Centre Emploi CB - Vancouver&lt;/a&gt;&lt;/h3&gt;&lt;/p&gt;&lt;em&gt;STORE FRONT: 2&lt;/em&gt;&lt;br/&gt;&lt;em&gt;CATCHMENT AREA: 11&lt;/em&gt;</description>
+			<styleUrl>#CentreEmploiCB</styleUrl>
+			<ExtendedData>
+				<Data name="Contractor">
+					<value>Centre Emploi CB - Vancouver</value>
+				</Data>
+				<Data name="CatchmentArea">
+					<value>Vancouver</value>
+				</Data>
+				<Data name="catchmentId">
+					<value>11</value>
+				</Data>
+				<Data name="catchmentName">
+					<value>Vancouver</value>
+				</Data>
+				<Data name="storefrontId">
+					<value>2</value>
+				</Data>
+				<Data name="storefrontName">
+					<value>Centre Emploi CB - Vancouver</value>
+				</Data>
+				<Data name="address">
+					<value>212-312 Main St, Vancouver, BC V6A 2T2</value>
+				</Data>
+				<Data name="phone">
+					<value>1-866-329-9099</value>
+				</Data>
+				<Data name="fax">
+					<value>TBD</value>
+				</Data>
+				<Data name="email">
+					<value>mailto:laboussole@lbv.ca</value>
+				</Data>
+				<Data name="website">
+					<value>https://www.workbc.ca/workbc-centres/centre-emploi-cb-vancouver</value>
+				</Data>
+				<Data name="hasFrench">
+					<value>Y</value>
+				</Data>
+				<Data name="hours1">
+					<value>Du lundi au vendredi, de 9 h 30 à 16 h 30.</value>
+				</Data>
+				<Data name="hours2">
+					<value/>
+				</Data>
+				<Data name="hours3">
+					<value/>
+				</Data>
+				<Data name="hours4">
+					<value/>
+				</Data>
+			</ExtendedData>
+			<Point>
+				<coordinates>-123.09934575767157,49.28213787841978</coordinates>
 			</Point>
 		</Placemark>
 	</Document>
