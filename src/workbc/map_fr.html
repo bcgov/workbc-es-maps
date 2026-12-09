@@ -197,6 +197,13 @@
       shadowSize: [68, 95],
       shadowAnchor: [22, 94],
     })
+
+    var centreEmploiCBIcon = L.icon({
+      iconSize: [39, 48],
+      iconUrl: '../pins/centreEmploiIcon.png',
+      shadowSize: [68, 95],
+      shadowAnchor: [22, 94],
+    })
     //End Icons
 
     //Run the kml layer
@@ -211,7 +218,9 @@
             }
           } else if (layer.feature.properties.styleUrl == "#AS"){
             layer.setIcon(ASIcon)
-          }else {
+          } else if (layer.feature.properties.styleUrl == "#CentreEmploiCB") {
+            layer.setIcon(centreEmploiCBIcon);
+          } else {
             if (layer instanceof L.Marker){
               layer.setIcon(ATSIcon);
             }
