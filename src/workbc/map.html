@@ -204,8 +204,14 @@
       shadowSize: [68, 95],
       shadowAnchor: [22, 94],
     })
+
+    var centreEmploiCBIcon = L.icon({
+      iconSize: [39, 48],
+      iconUrl: '../pins/centreEmploiIcon.png',
+      shadowSize: [68, 95],
+      shadowAnchor: [22, 94],
+    })
     //End Icons
-    var API = "${ESRI_API_KEY}"
     //Run the kml layer
     var runLayer = omnivore.kml("../data/workbc-no-ats-as.kml")
       .on('ready',function(){
@@ -218,7 +224,10 @@
             }
           } else if (layer.feature.properties.styleUrl == "#AS"){
             layer.setIcon(ASIcon)
-          }else {
+          } else if (layer.feature.properties.styleUrl == "CentreEmploiCB") {
+            layer.setIcon(centreEmploiCBIcon);
+          }
+          else {
             if (layer instanceof L.Marker){
               layer.setIcon(ATSIcon);
             }
