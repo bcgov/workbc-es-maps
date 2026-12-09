@@ -275,7 +275,7 @@
           <input
             type="checkbox"
             id="centre-emploi-cb"
-            data-value="CentreEmploiCB"
+            data-value="#CentreEmploiCB"
             checked
           />
           <img
@@ -429,8 +429,6 @@
         maxZoom: 17,
       }).addTo(map);
 
-      //console.log(map.getCenter());
-
       /* Don't allow dragging outside BC */
       map.setMaxBounds(bcBounds);
       map.on("drag", function () {
@@ -502,7 +500,7 @@
       });
 
       var centreEmploiCBIcon = L.icon({
-        iconSize: [39, 48],
+        iconSize: [30, 39],
         iconUrl: "../pins/centreEmploiIcon.png",
         shadowSize: [68, 95],
         shadowAnchor: [22, 94],
@@ -571,7 +569,7 @@
             );
           });
         })
-        .addTo(map);
+        // .addTo(map);
       //Finish KML layer
 
       var layerMetis = omnivore
