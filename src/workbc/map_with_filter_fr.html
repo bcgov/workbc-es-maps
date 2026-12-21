@@ -152,7 +152,6 @@
         font-family: "Montserrat", sans-serif;
         flex-shrink: 0;
         overflow: hidden;
-        white-space: nowrap;
         transition: width 0.3s ease;
       }
       #filters.collapsed {
@@ -289,16 +288,11 @@
           <label for="centre-emploi-cb">Emploi CB Centre</label>
         </div>
         <div class="filter">
-          <input
-            type="checkbox"
-            id="bilingual"
-            data-value="bilingual"
-            checked
-          />
+          <input type="checkbox" id="bilingual" data-value="#Bilingual" checked />
           <img
             class="filter-icon"
             src="../pins/bilingualIcon.png"
-            alt="services icon"
+            alt="bilingual services icon"
             width="25"
             height="30"
           />
@@ -510,23 +504,31 @@
         shadowSize: [68, 95],
         shadowAnchor: [22, 94],
       });
+      var bilingualIcon = L.icon({
+        iconSize: [30, 39],
+        iconUrl: "../pins/bilingualIcon.png",
+        shadowSize: [68, 95],
+        shadowAnchor: [22, 94],
+      });
       //End Icons
 
       //Run the kml layer
       var runLayer = omnivore
-        .kml("../data/workbc_fr.kml")
+        .kml("../data/workbc-no-ats-as-combined.kml")
         .on("ready", function () {
           map.fitBounds(runLayer.getBounds());
           runLayer.eachLayer(function (layer) {
             //Assign icon based on style URL
-            if (layer.feature.properties.styleUrl == "#WorkBCCentres") {
+            if (layer.feature.properties.styleUrl == "#CentreEmploiCB") {
+              layer.setIcon(centreEmploiCBIcon);
+            } else if (layer.feature.properties.styleUrl == "#Bilingual") {
+              layer.setIcon(bilingualIcon);
+            } else if (layer.feature.properties.styleUrl == "#WorkBCCentres") {
               if (layer instanceof L.Marker) {
                 layer.setIcon(servicesIcon);
               }
             } else if (layer.feature.properties.styleUrl == "#AS") {
               layer.setIcon(ASIcon);
-            } else if (layer.feature.properties.styleUrl == "#CentreEmploiCB") {
-              layer.setIcon(centreEmploiCBIcon);
             } else if (layer.feature.properties.styleUrl == "#ATS") {
               layer.setIcon(ATSIcon);
             } else {
@@ -542,8 +544,8 @@
                 layer.feature.properties.description,
             );
           });
-        })
-        // .addTo(map);
+        });
+      // .addTo(map);
       //Finish KML layer
 
       //Run the kml layer
@@ -553,14 +555,17 @@
           map.fitBounds(atsAsLayer.getBounds());
           atsAsLayer.eachLayer(function (layer) {
             //Assign icon based on style URL
-            if (layer.feature.properties.styleUrl == "#WorkBCCentres") {
+
+            if (layer.feature.properties.styleUrl == "#CentreEmploiCB") {
+              layer.setIcon(centreEmploiCBIcon);
+            } else if (layer.feature.properties.styleUrl == "#Bilingual") {
+              layer.setIcon(bilingualIcon);
+            } else if (layer.feature.properties.styleUrl == "#WorkBCCentres") {
               if (layer instanceof L.Marker) {
                 layer.setIcon(servicesIcon);
               }
             } else if (layer.feature.properties.styleUrl == "#AS") {
               layer.setIcon(ASIcon);
-            } else if (layer.feature.properties.styleUrl == "#CentreEmploiCB") {
-              layer.setIcon(centreEmploiCBIcon);
             } else if (layer.feature.properties.styleUrl == "#ATS") {
               layer.setIcon(ATSIcon);
             } else {
@@ -576,8 +581,8 @@
                 layer.feature.properties.description,
             );
           });
-        })
-        // .addTo(map);
+        });
+      // .addTo(map);
       //Finish KML layer
 
       //   reset filter start
@@ -592,15 +597,17 @@
       const visibleGroup = L.layerGroup().addTo(map);
 
       function applyFilter() {
-          console.log("filter ran", [...checkboxes].filter(cb => cb.checked).map(cb => cb.dataset.value));
-
         const selected = [...checkboxes]
           .filter((cb) => cb.checked)
           .map((cb) => cb.dataset.value);
 
         visibleGroup.clearLayers();
         allMarkers.forEach((marker) => {
-          if (selected.includes(marker.feature.properties.styleUrl)) {
+          if (
+            selected.includes(
+              marker.feature.properties.styleUrl,
+            )
+          ) {
             visibleGroup.addLayer(marker);
           }
         });
