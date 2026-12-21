@@ -5,7 +5,7 @@
     <title>Map</title>
     <meta
       name="viewport"
-      content="initial-scale=1,maximum-scale=1,user-scalable=no"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
     />
 
     <!-- Load Leaflet from CDN -->
@@ -223,11 +223,20 @@
         width: 80%;
         height: 100%;
         transition: width 0.3s ease;
+        flex: 1;
       }
       #map.expanded {
         width: 100%;
       }
 
+      @media (max-width: 768px) {
+        #filters {
+          display: none;
+        }
+        .filter-toggle-btn {
+          display: none !important;
+        }
+      }
       /* body {
         margin: 0;
         padding: 0;
@@ -245,7 +254,7 @@
     <!-- filter html start -->
     <div class="filters" id="filters">
       <div class="filter-header">
-        <div>Map Filters</div>
+        <div><b>Filtres de la carte</b></div>
         <div
           class="filter-collapse"
           onclick="toggleFilter()"
@@ -285,10 +294,15 @@
             width="25"
             height="30"
           />
-          <label for="centre-emploi-cb">Emploi CB Centre</label>
+          <label for="centre-emploi-cb">Centre Emploi CB</label>
         </div>
         <div class="filter">
-          <input type="checkbox" id="bilingual" data-value="#Bilingual" checked />
+          <input
+            type="checkbox"
+            id="bilingual"
+            data-value="#Bilingual"
+            checked
+          />
           <img
             class="filter-icon"
             src="../pins/bilingualIcon.png"
@@ -296,7 +310,7 @@
             width="25"
             height="30"
           />
-          <label for="bilingual">Bilingual WorkBC Services</label>
+          <label for="bilingual">Services WorkBC Bilingues</label>
         </div>
         <div class="filter">
           <input
@@ -603,11 +617,7 @@
 
         visibleGroup.clearLayers();
         allMarkers.forEach((marker) => {
-          if (
-            selected.includes(
-              marker.feature.properties.styleUrl,
-            )
-          ) {
+          if (selected.includes(marker.feature.properties.styleUrl)) {
             visibleGroup.addLayer(marker);
           }
         });

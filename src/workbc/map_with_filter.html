@@ -222,9 +222,19 @@
         width: 80%;
         height: 100%;
         transition: width 0.3s ease;
+        flex: 1;
       }
       #map.expanded {
         width: 100%;
+      }
+
+      @media (max-width: 768px) {
+        #filters {
+          display: none;
+        }
+        .filter-toggle-btn {
+          display: none !important;
+        }
       }
 
       /* body {
@@ -244,7 +254,7 @@
     <!-- filter html start -->
     <div class="filters" id="filters">
       <div class="filter-header">
-        <div>Map Filters</div>
+        <div><b>Map Filters</b></div>
         <div
           class="filter-collapse"
           onclick="toggleFilter()"
@@ -290,7 +300,7 @@
           <input
             type="checkbox"
             id="bilingual"
-            data-value="bilingual"
+            data-value="#Bilingual"
             checked
           />
           <img
@@ -512,7 +522,7 @@
       });
       //End Icons
       //Run the kml layer
-      
+
       var runLayer = omnivore
         .kml("../data/workbc-no-ats-as-combined.kml")
         .on("ready", function () {
@@ -544,7 +554,8 @@
                 layer.feature.properties.description,
             );
           });
-        }).addTo(map);
+        })
+        .addTo(map);
       //Finish KML layer
 
       //Run the kml layer
@@ -579,8 +590,8 @@
                 layer.feature.properties.description,
             );
           });
-        })
-        // .addTo(map);
+        });
+      // .addTo(map);
       //Finish KML layer
 
       var layerMetis = omnivore
